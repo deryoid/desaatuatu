@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Desa Atu-Atu — Kecamatan Pelaihari, Kabupaten Tanah Laut</title>
+        <link rel="icon" href="/favicon.ico">
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800|instrument-serif:400,400i">
+        <script>
+            (function () {
+                try {
+                    var theme = localStorage.getItem('desa-theme');
+                    var isDark = theme === 'dark';
+                    document.documentElement.classList.toggle('dark', isDark);
+                    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+                } catch (e) {}
+            })();
+        </script>
+        {{viteReactRefresh}}
+        {{vite "resources/js/app.tsx" (print "resources/js/pages/" .Component ".tsx")}}
+        {{.Head}}
+    </head>
+    <body class="bg-[#f4faf6] text-[#143d2b] antialiased selection:bg-orange-500/20 selection:text-orange-900 dark:bg-[#0b1510] dark:text-[#eaf5ee] dark:selection:text-orange-200">
+        {{.Body}}
+    </body>
+</html>
