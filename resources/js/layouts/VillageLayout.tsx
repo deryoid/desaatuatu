@@ -197,54 +197,10 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
         <div className="flex min-h-screen flex-col overflow-x-hidden bg-[#f4faf6] text-[#143d2b] transition-colors duration-200 dark:bg-[#0b1510] dark:text-[#eaf5ee]">
             <InitialLoader />
 
-            {/* Top Info Bar */}
-            <div className="border-b border-[#d7ecdf] bg-[#e6f4eb] text-xs text-[#23523c] dark:border-[#1c3226] dark:bg-[#0e1c15] dark:text-[#b2d0bf]">
-                <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
-                    <div className="flex min-w-0 items-center gap-3">
-                        <span className="inline-flex min-w-0 items-center gap-1.5 truncate font-semibold text-orange-700 dark:text-orange-300">
-                            <MapPin className="h-3.5 w-3.5 shrink-0 text-orange-600 dark:text-orange-400" />
-                            <span className="truncate">
-                                {districtName}, {regencyName}
-                            </span>
-                        </span>
-                        <span className="hidden text-[#90bda4] dark:text-[#3e6450] sm:inline">•</span>
-                        <span className="hidden text-[#396751] dark:text-[#98bcae] sm:inline">
-                            Kode Kemendagri: {settings.village_code || '6301060014'}
-                        </span>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-3 sm:gap-4">
-                        <Link
-                            href="/ppid"
-                            className="hidden font-medium transition hover:text-orange-600 dark:hover:text-orange-300 sm:inline"
-                        >
-                            PPID Desa
-                        </Link>
-                        {auth?.user ? (
-                            <Link
-                                href="/admin"
-                                className="inline-flex items-center gap-1 rounded-full bg-orange-600 px-3 py-0.5 font-semibold text-white transition hover:bg-orange-700"
-                            >
-                                <ShieldCheck className="h-3.5 w-3.5" />
-                                Panel Admin
-                            </Link>
-                        ) : (
-                            <Link
-                                href="/login"
-                                className="inline-flex items-center gap-1 font-semibold text-[#1e523a] transition hover:text-orange-600 dark:text-[#b8d8c6] dark:hover:text-orange-300"
-                            >
-                                <ShieldCheck className="h-3.5 w-3.5" />
-                                <span className="hidden sm:inline">Login Perangkat</span>
-                                <span className="sm:hidden">Admin</span>
-                            </Link>
-                        )}
-                    </div>
-                </div>
-            </div>
-
-            {/* Floating Sticky Main Navbar */}
-            <div className="sticky top-3 z-40 mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-                <header className="rounded-2xl border border-[#d8ece0]/90 bg-white/90 shadow-lg shadow-[#13422e]/5 backdrop-blur-xl transition-all dark:border-[#1e3428]/90 dark:bg-[#101e17]/90">
-                    <div className="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
+            {/* Floating Liquid Glass Pill-Shaped Main Navbar */}
+            <div className="pointer-events-none fixed inset-x-0 top-3 z-40 mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
+                <header className="pointer-events-auto rounded-full border border-white/70 bg-white/80 shadow-[0_8px_32px_rgba(19,66,46,0.12)] backdrop-blur-2xl ring-1 ring-[#cce4d6]/60 transition-all dark:border-white/10 dark:bg-[#101e17]/80 dark:ring-white/10">
+                    <div className="flex items-center justify-between gap-3 px-4 py-2 sm:px-6">
                     <Link href="/" className="flex min-w-0 items-center gap-3">
                         <img
                             src="/images/logo-desa-atuatu.png"

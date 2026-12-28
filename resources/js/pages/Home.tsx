@@ -154,7 +154,7 @@ export default function Home({ articles, officials, apbdes, products, galleries,
     return (
         <VillageLayout>
             {/* Hero Section — Animated Rural Village Landscape */}
-            <section className="relative overflow-hidden border-b border-[#d5ecde] bg-gradient-to-b from-[#dcf2e4] via-[#f2faf5] to-[#fff4eb] pb-24 pt-12 text-[#13422e] dark:border-[#1e3428] dark:from-[#0c1d14] dark:via-[#102118] dark:to-[#191612] dark:text-[#ecf7f0] sm:pt-14">
+            <section className="relative overflow-hidden border-b border-[#d5ecde] bg-gradient-to-b from-[#dcf2e4] via-[#f2faf5] to-[#fff4eb] pb-24 pt-24 text-[#13422e] dark:border-[#1e3428] dark:from-[#0c1d14] dark:via-[#102118] dark:to-[#191612] dark:text-[#ecf7f0] sm:pt-28">
                 <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-orange-400/20 blur-3xl dark:bg-orange-500/10" />
                 <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-emerald-300/25 blur-3xl dark:bg-emerald-500/10" />
 
@@ -267,16 +267,13 @@ export default function Home({ articles, officials, apbdes, products, galleries,
                                 <motion.div
                                     whileHover={{ scale: 1.05, rotate: 1 }}
                                     transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                                    className="relative h-36 w-36 shrink-0 sm:h-40 sm:w-40"
+                                    className="relative h-44 w-44 shrink-0 sm:h-52 sm:w-52"
                                 >
-                                    <div className="absolute -inset-1 animate-pulse rounded-2xl bg-gradient-to-tr from-orange-500/50 via-amber-300/40 to-emerald-500/50 blur-sm" />
-                                    <div className="relative h-full w-full overflow-hidden rounded-2xl border-2 border-orange-400 bg-gradient-to-br from-[#e3f3e8] to-[#c7e7d4] shadow-lg dark:border-orange-500/70 dark:from-[#173224] dark:to-[#102419]">
-                                        <img
-                                            src="/images/aparatur/muhammad-rabbani-assegaf.png"
-                                            alt={`Kepala Desa ${settings.head_name || 'Muhammad Rabbani Assegaf'}`}
-                                            className="h-full w-full object-cover object-top"
-                                        />
-                                    </div>
+                                    <img
+                                        src="/images/aparatur/muhammad-rabbani-assegaf.png"
+                                        alt={`Kepala Desa ${settings.head_name || 'Muhammad Rabbani Assegaf'}`}
+                                        className="h-full w-full object-contain object-bottom drop-shadow-2xl"
+                                    />
                                 </motion.div>
                                 <div className="min-w-0">
                                     <div className="inline-flex items-center rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-orange-700 dark:bg-orange-500/20 dark:text-orange-300">
