@@ -154,7 +154,7 @@ export default function Home({ articles, officials, apbdes, products, galleries,
     return (
         <VillageLayout>
             {/* Hero Section — Animated Rural Village Landscape */}
-            <section className="relative overflow-hidden border-b border-[#d5ecde] bg-gradient-to-b from-[#dcf2e4] via-[#f2faf5] to-[#fff4eb] pb-24 pt-24 text-[#13422e] dark:border-[#1e3428] dark:from-[#0c1d14] dark:via-[#102118] dark:to-[#191612] dark:text-[#ecf7f0] sm:pt-28">
+            <section className="relative overflow-hidden border-b border-[#d5ecde] bg-gradient-to-b from-[#dcf2e4] via-[#f2faf5] to-[#fff4eb] pb-24 pt-8 text-[#13422e] dark:border-[#1e3428] dark:from-[#0c1d14] dark:via-[#102118] dark:to-[#191612] dark:text-[#ecf7f0] lg:pt-28">
                 <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-orange-400/20 blur-3xl dark:bg-orange-500/10" />
                 <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-emerald-300/25 blur-3xl dark:bg-emerald-500/10" />
 
@@ -401,7 +401,7 @@ export default function Home({ articles, officials, apbdes, products, galleries,
                         ))}
                     </div>
                 </div>
-                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-6 grid grid-cols-4 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
                     {filteredServices.map((svc) => {
                         const Icon = svc.icon;
                         if (svc.disabled) {
@@ -409,12 +409,14 @@ export default function Home({ articles, officials, apbdes, products, galleries,
                                 <div
                                     key={svc.href}
                                     aria-disabled="true"
-                                    className="relative flex cursor-not-allowed items-start gap-4 overflow-hidden rounded-2xl border border-[#dceee3] bg-white/60 p-5 opacity-70 dark:border-[#1f3429] dark:bg-[#112018]/60"
+                                    title={svc.title}
+                                    aria-label={svc.title}
+                                    className="relative flex cursor-not-allowed flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-[#dceee3] bg-white/60 p-3 opacity-70 dark:border-[#1f3429] dark:bg-[#112018]/60 sm:flex-row sm:items-start sm:justify-start sm:gap-4 sm:p-5"
                                 >
                                     <div className={`shrink-0 rounded-xl p-3 ${svc.color}`}>
                                         <Icon className="h-6 w-6" />
                                     </div>
-                                    <div className="min-w-0 flex-1">
+                                    <div className="hidden min-w-0 flex-1 sm:block">
                                         <div className="flex flex-wrap items-center justify-between gap-2">
                                             <h3 className="font-bold text-[#2b5842] dark:text-[#bdd9c9]">
                                                 {svc.title}
@@ -432,14 +434,16 @@ export default function Home({ articles, officials, apbdes, products, galleries,
                             <Link
                                 key={svc.href}
                                 href={svc.href}
-                                className="group relative flex items-start gap-4 overflow-hidden rounded-2xl border border-[#d6ebde] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-lg dark:border-[#213a2d] dark:bg-[#112018] dark:hover:border-orange-500/60"
+                                title={svc.title}
+                                aria-label={svc.title}
+                                className="group relative flex flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-[#d6ebde] bg-white p-3 transition duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-lg dark:border-[#213a2d] dark:bg-[#112018] dark:hover:border-orange-500/60 sm:flex-row sm:items-start sm:justify-start sm:gap-4 sm:p-5"
                             >
                                 <div
                                     className={`shrink-0 rounded-xl p-3 transition duration-300 group-hover:scale-110 group-hover:rotate-3 ${svc.color}`}
                                 >
                                     <Icon className="h-6 w-6" />
                                 </div>
-                                <div className="min-w-0 flex-1">
+                                <div className="hidden min-w-0 flex-1 sm:block">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <h3 className="font-bold text-[#13422e] group-hover:text-orange-600 dark:text-[#ecf7f0] dark:group-hover:text-orange-300">
                                             {svc.title}
@@ -513,9 +517,9 @@ export default function Home({ articles, officials, apbdes, products, galleries,
 
             {/* Transparansi APBDes & Pembangunan */}
             <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="grid gap-8 lg:grid-cols-12">
-                    <div className="rounded-2xl border border-[#d6ebde] bg-white p-6 shadow-sm dark:border-[#213a2d] dark:bg-[#112018] lg:col-span-6">
-                        <div className="flex items-center justify-between">
+                <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+                    <div className="min-w-0 rounded-2xl border border-[#d6ebde] bg-white p-4 shadow-sm dark:border-[#213a2d] dark:bg-[#112018] sm:p-6 lg:col-span-6">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                             <h2 className="text-xl font-extrabold text-[#13422e] dark:text-[#ecf7f0]">
                                 Transparansi APBDes {apbdes?.year || 2025}
                             </h2>
@@ -538,8 +542,8 @@ export default function Home({ articles, officials, apbdes, products, galleries,
                                         );
                                         return (
                                             <div key={item.id}>
-                                                <div className="flex justify-between text-xs font-semibold">
-                                                    <span className="truncate pr-2 text-[#2b5842] dark:text-[#cbe3d5]">
+                                                <div className="flex flex-col gap-0.5 text-xs font-semibold sm:flex-row sm:items-center sm:justify-between">
+                                                    <span className="min-w-0 truncate text-[#2b5842] dark:text-[#cbe3d5] sm:pr-2">
                                                         {item.name}
                                                     </span>
                                                     <span className="shrink-0 tabular-nums text-[#13422e] dark:text-[#ecf7f0]">
@@ -590,8 +594,8 @@ export default function Home({ articles, officials, apbdes, products, galleries,
                         </div>
                     </div>
 
-                    <div className="rounded-2xl border border-[#d6ebde] bg-white p-6 shadow-sm dark:border-[#213a2d] dark:bg-[#112018] lg:col-span-6">
-                        <div className="flex items-center justify-between">
+                    <div className="min-w-0 rounded-2xl border border-[#d6ebde] bg-white p-4 shadow-sm dark:border-[#213a2d] dark:bg-[#112018] sm:p-6 lg:col-span-6">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                             <h2 className="text-xl font-extrabold text-[#13422e] dark:text-[#ecf7f0]">
                                 Progres Pembangunan 2025
                             </h2>
@@ -660,12 +664,18 @@ export default function Home({ articles, officials, apbdes, products, galleries,
                         Struktur Lengkap <ArrowRight className="h-4 w-4" />
                     </Link>
                 </div>
-                <div className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 pt-2 [scrollbar-width:thin]">
-                    {officials.map((off) => (
-                        <div key={off.id} className="w-56 shrink-0 snap-start sm:w-64">
-                            <OfficialPhotoCard official={off} />
-                        </div>
-                    ))}
+                <div className="mt-6 overflow-hidden pb-4 pt-2">
+                    <motion.div
+                        animate={{ x: ['0%', '-50%'] }}
+                        transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
+                        className="flex w-max gap-5"
+                    >
+                        {[...officials, ...officials].map((off, idx) => (
+                            <div key={`${off.id}-${idx}`} className="w-52 shrink-0 sm:w-64">
+                                <OfficialPhotoCard official={off} />
+                            </div>
+                        ))}
+                    </motion.div>
                 </div>
             </section>
 

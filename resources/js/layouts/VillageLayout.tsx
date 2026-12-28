@@ -197,8 +197,8 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
         <div className="flex min-h-screen flex-col overflow-x-hidden bg-[#f4faf6] text-[#143d2b] transition-colors duration-200 dark:bg-[#0b1510] dark:text-[#eaf5ee]">
             <InitialLoader />
 
-            {/* Floating Liquid Glass Pill-Shaped Main Navbar */}
-            <div className="pointer-events-none fixed inset-x-0 top-3 z-40 mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
+            {/* Floating Liquid Glass Pill-Shaped Main Navbar (Desktop Only) */}
+            <div className="pointer-events-none fixed inset-x-0 top-3 z-40 mx-auto hidden w-full max-w-7xl px-3 sm:px-6 lg:block lg:px-8">
                 <header className="pointer-events-auto rounded-full border border-white/70 bg-white/80 shadow-[0_8px_32px_rgba(19,66,46,0.12)] backdrop-blur-2xl ring-1 ring-[#cce4d6]/60 transition-all dark:border-white/10 dark:bg-[#101e17]/80 dark:ring-white/10">
                     <div className="flex items-center justify-between gap-3 px-4 py-2 sm:px-6">
                     <Link href="/" className="flex min-w-0 items-center gap-3">
@@ -358,7 +358,7 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
                 </div>
             )}
 
-            <main className="grow">{children}</main>
+            <main className="grow overflow-x-hidden">{children}</main>
 
             {/* Footer */}
             <footer className="mt-16 border-t border-[#cce4d6] bg-[#e6f4eb] pb-20 text-[#2b5842] dark:border-[#1d3428] dark:bg-[#0e1c15] dark:text-[#a8c6b5] sm:pb-0">
@@ -509,10 +509,92 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
                 <span>Tanya Desa Atu-Atu</span>
             </Link>
 
+            {/* Mobile Sidebar Drawer (from Bottom Bar Menu) */}
+            {mobileOpen && (
+                <div className="fixed inset-0 z-50 flex lg:hidden">
+                    <div
+                        className="fixed inset-0 bg-black/40 backdrop-blur-xs"
+                        onClick={() => setMobileOpen(false)}
+                    />
+                    <aside className="relative z-10 flex h-full w-72 max-w-[82vw] flex-col overflow-y-auto border-r border-[#d6ebde] bg-white p-5 shadow-2xl dark:border-[#1e3428] dark:bg-[#101e17]">
+                        <div className="flex items-center justify-between border-b border-[#e4f2e9] pb-4 dark:border-[#1e3428]">
+                            <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5">
+                                <img
+                                    src="/images/logo-desa-atuatu.png"
+                                    alt={`Logo ${villageName}`}
+                                    className="h-10 w-10 object-contain"
+                                />
+                                <div>
+                                    <div className="text-sm font-extrabold text-[#13422e] dark:text-[#ecf7f0]">
+                                        {villageName}
+                                    </div>
+                                    <div className="text-[11px] text-[#527a66] dark:text-[#90b5a1]">{districtName}</div>
+                                </div>
+                            </Link>
+                            <button
+                                type="button"
+                                onClick={() => setMobileOpen(false)}
+                                aria-label="Tutup menu"
+                                className="rounded-lg p-1.5 text-[#3f6a54] hover:bg-[#edf7f1] dark:text-[#9fc1af] dark:hover:bg-[#182c21]"
+                            >
+                                <X className="h-5 w-5" />
+                            </button>
+                        </div>
+
+                        <div className="mt-4 flex-1 space-y-1.5">
+                            {menus.map((item) => (
+                                <div key={item.title} className="space-y-1">
+                                    <Link
+                                        href={item.url}
+                                        onClick={() => setMobileOpen(false)}
+                                        className="block rounded-xl px-3 py-2 text-sm font-bold text-[#14422e] hover:bg-[#eef8f2] dark:text-[#ecf7f0] dark:hover:bg-[#172c21]"
+                                    >
+                                        {item.title}
+                                    </Link>
+                                    {item.children && item.children.length > 0 && (
+                                        <div className="ml-3 space-y-1 border-l-2 border-[#d6ebde] pl-3 dark:border-[#213a2d]">
+                                            {item.children.map((sub) => (
+                                                <Link
+                                                    key={sub.url}
+                                                    href={sub.url}
+                                                    onClick={() => setMobileOpen(false)}
+                                                    className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#426f58] hover:text-orange-600 dark:text-[#9ec1ae] dark:hover:text-orange-300"
+                                                >
+                                                    {sub.title}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="mt-6 space-y-2 border-t border-[#e4f2e9] pt-4 dark:border-[#1e3428]">
+                            <button
+                                type="button"
+                                onClick={toggleTheme}
+                                className="flex w-full items-center justify-between rounded-xl border border-[#d6ebde] px-3 py-2 text-xs font-semibold text-[#13422e] dark:border-[#213a2d] dark:text-[#ecf7f0]"
+                            >
+                                <span>{isDark ? 'Mode Terang' : 'Mode Gelap'}</span>
+                                {isDark ? <Sun className="h-4 w-4 text-orange-400" /> : <Moon className="h-4 w-4" />}
+                            </button>
+                            <Link
+                                href={auth?.user ? '/admin' : '/login'}
+                                onClick={() => setMobileOpen(false)}
+                                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1b5e42] px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#144732] dark:bg-[#257452]"
+                            >
+                                <ShieldCheck className="h-4 w-4" />
+                                <span>{auth?.user ? 'Panel Admin' : 'Login Perangkat'}</span>
+                            </Link>
+                        </div>
+                    </aside>
+                </div>
+            )}
+
             {/* Mobile Quick-Access Bottom Bar */}
             <nav
                 aria-label="Navigasi cepat mobile"
-                className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#d6ebde] bg-white/95 backdrop-blur-md dark:border-[#1e3428] dark:bg-[#101e17]/95 sm:hidden"
+                className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#d6ebde] bg-white/95 backdrop-blur-md dark:border-[#1e3428] dark:bg-[#101e17]/95 lg:hidden"
             >
                 <Link
                     href="/"
@@ -521,13 +603,6 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
                     <HomeIcon className="h-5 w-5" />
                     <span>Beranda</span>
                 </Link>
-                <span
-                    aria-disabled="true"
-                    className="flex min-h-[56px] cursor-not-allowed flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-300 dark:text-emerald-900"
-                >
-                    <FileText className="h-5 w-5" />
-                    <span>Layanan</span>
-                </span>
                 <Link
                     href="/pengaduan"
                     className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#3f6a54] hover:text-orange-600 dark:text-[#9fc1af] dark:hover:text-orange-300"
@@ -549,6 +624,14 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
                     <Bot className="h-5 w-5" />
                     <span>Tanya</span>
                 </Link>
+                <button
+                    type="button"
+                    onClick={() => setMobileOpen(true)}
+                    className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#13422e] hover:text-orange-600 dark:text-[#ecf7f0] dark:hover:text-orange-300"
+                >
+                    <MenuIcon className="h-5 w-5" />
+                    <span>Menu</span>
+                </button>
             </nav>
         </div>
     );
