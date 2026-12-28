@@ -383,32 +383,6 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
                             {settings.office_address ||
                                 'Jl. Kolonel Soepirman RT 003 RW 001, Desa Atu-Atu, Kec. Pelaihari, Kab. Tanah Laut'}
                         </p>
-                        <div className="mt-4 flex flex-wrap gap-3 text-xs">
-                            <a
-                                href={settings.instagram || 'https://instagram.com/pemdesatuatu'}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="rounded-lg border border-[#c6e2d1] bg-white px-3 py-1.5 font-medium text-[#1e533c] transition hover:border-orange-400 hover:bg-orange-500 hover:text-white dark:border-[#244132] dark:bg-[#15281e] dark:text-[#cce5d7] dark:hover:bg-orange-600"
-                            >
-                                IG: @pemdesatuatu
-                            </a>
-                            <a
-                                href={settings.facebook || 'https://facebook.com/desaatuatu'}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="rounded-lg border border-[#c6e2d1] bg-white px-3 py-1.5 font-medium text-[#1e533c] transition hover:border-orange-400 hover:bg-orange-500 hover:text-white dark:border-[#244132] dark:bg-[#15281e] dark:text-[#cce5d7] dark:hover:bg-orange-600"
-                            >
-                                FB: desaatuatu
-                            </a>
-                            <a
-                                href={settings.tiktok || 'https://tiktok.com/@desa.atuatu'}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="rounded-lg border border-[#c6e2d1] bg-white px-3 py-1.5 font-medium text-[#1e533c] transition hover:border-orange-400 hover:bg-orange-500 hover:text-white dark:border-[#244132] dark:bg-[#15281e] dark:text-[#cce5d7] dark:hover:bg-orange-600"
-                            >
-                                TikTok: @desa.atuatu
-                            </a>
-                        </div>
                     </div>
 
                     <div>
