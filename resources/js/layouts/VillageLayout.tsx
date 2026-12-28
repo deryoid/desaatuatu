@@ -591,10 +591,10 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
                 </div>
             )}
 
-            {/* Mobile Quick-Access Bottom Bar */}
+            {/* Mobile Floating Liquid-Glass Bottom Bar */}
             <nav
                 aria-label="Navigasi cepat mobile"
-                className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#d6ebde] bg-white/95 backdrop-blur-md dark:border-[#1e3428] dark:bg-[#101e17]/95 lg:hidden"
+                className="fixed inset-x-3 bottom-3 z-30 grid grid-cols-5 rounded-full border border-white/70 bg-white/85 px-2 shadow-[0_8px_32px_rgba(19,66,46,0.16)] backdrop-blur-2xl ring-1 ring-[#cce4d6]/60 dark:border-white/10 dark:bg-[#101e17]/85 dark:ring-white/10 lg:hidden"
             >
                 <Link
                     href="/"
