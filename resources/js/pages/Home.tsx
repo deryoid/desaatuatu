@@ -1,4 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
+import { motion } from 'motion/react';
 import {
     ArrowRight,
     BarChart3,
@@ -152,10 +153,69 @@ export default function Home({ articles, officials, apbdes, products, galleries,
 
     return (
         <VillageLayout>
-            {/* Hero Section — Calm Light Green, White & Orange */}
-            <section className="relative overflow-hidden border-b border-[#d5ecde] bg-gradient-to-br from-[#e7f6ec] via-[#f8fcf9] to-[#fff4eb] pb-24 pt-12 text-[#13422e] dark:border-[#1e3428] dark:from-[#0f2218] dark:via-[#111f18] dark:to-[#1d1812] dark:text-[#ecf7f0] sm:pt-14">
-                <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-orange-400/15 blur-3xl dark:bg-orange-500/10" />
+            {/* Hero Section — Animated Rural Village Landscape */}
+            <section className="relative overflow-hidden border-b border-[#d5ecde] bg-gradient-to-b from-[#dcf2e4] via-[#f2faf5] to-[#fff4eb] pb-24 pt-12 text-[#13422e] dark:border-[#1e3428] dark:from-[#0c1d14] dark:via-[#102118] dark:to-[#191612] dark:text-[#ecf7f0] sm:pt-14">
+                <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-orange-400/20 blur-3xl dark:bg-orange-500/10" />
                 <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-emerald-300/25 blur-3xl dark:bg-emerald-500/10" />
+
+                {/* Animated Sun & Drifting Clouds */}
+                <motion.div
+                    animate={{ scale: [1, 1.08, 1], opacity: [0.55, 0.85, 0.55] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                    className="pointer-events-none absolute right-12 top-8 h-24 w-24 rounded-full bg-gradient-to-br from-amber-300/50 to-orange-400/30 blur-xl dark:from-amber-400/20 dark:to-orange-500/10"
+                />
+                <motion.div
+                    animate={{ x: ['-10%', '110%'] }}
+                    transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+                    className="pointer-events-none absolute left-0 top-10 opacity-40 dark:opacity-15"
+                >
+                    <svg width="180" height="56" viewBox="0 0 180 56" fill="none">
+                        <path
+                            d="M36 44h108c13.255 0 24-9.85 24-22s-10.745-22-24-22c-2.6 0-5.1.38-7.45 1.09C131.6 8.3 122.1 2 111 2c-12.5 0-22.9 8.9-25.3 20.7C82.4 20.9 78.6 20 74.5 20c-10.2 0-18.8 6.9-21.3 16.2C48.3 34.8 42.4 34 36 34c-9.941 0-18 4.477-18 10s8.059 0 18 0z"
+                            fill="white"
+                        />
+                    </svg>
+                </motion.div>
+                <motion.div
+                    animate={{ x: ['110%', '-15%'] }}
+                    transition={{ duration: 64, repeat: Infinity, ease: 'linear' }}
+                    className="pointer-events-none absolute left-0 top-24 opacity-30 dark:opacity-10"
+                >
+                    <svg width="140" height="44" viewBox="0 0 180 56" fill="none">
+                        <path
+                            d="M36 44h108c13.255 0 24-9.85 24-22s-10.745-22-24-22c-2.6 0-5.1.38-7.45 1.09C131.6 8.3 122.1 2 111 2c-12.5 0-22.9 8.9-25.3 20.7C82.4 20.9 78.6 20 74.5 20c-10.2 0-18.8 6.9-21.3 16.2C48.3 34.8 42.4 34 36 34c-9.941 0-18 4.477-18 10s8.059 0 18 0z"
+                            fill="white"
+                        />
+                    </svg>
+                </motion.div>
+
+                {/* Layered Rolling Village Hills */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden leading-none">
+                    <motion.svg
+                        animate={{ x: [0, -18, 0] }}
+                        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+                        viewBox="0 0 1440 160"
+                        className="h-28 w-[104%] -ml-[2%] text-[#bfe5cd]/60 dark:text-[#153324]/60 sm:h-36"
+                        preserveAspectRatio="none"
+                    >
+                        <path
+                            fill="currentColor"
+                            d="M0,96L80,85.3C160,75,320,53,480,64C640,75,800,117,960,122.7C1120,128,1280,96,1360,80L1440,64L1440,160L0,160Z"
+                        />
+                    </motion.svg>
+                    <motion.svg
+                        animate={{ x: [0, 14, 0] }}
+                        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+                        viewBox="0 0 1440 140"
+                        className="-mt-20 h-24 w-[104%] -ml-[2%] text-[#a2d8b7]/55 dark:text-[#10291c]/70 sm:h-28"
+                        preserveAspectRatio="none"
+                    >
+                        <path
+                            fill="currentColor"
+                            d="M0,64L90,74.7C180,85,360,107,540,101.3C720,96,900,64,1080,58.7C1260,53,1350,75,1395,85.3L1440,96L1440,140L0,140Z"
+                        />
+                    </motion.svg>
+                </div>
 
                 <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
                     <div className="lg:col-span-7">
@@ -195,16 +255,29 @@ export default function Home({ articles, officials, apbdes, products, galleries,
                         </div>
                     </div>
 
-                    <div className="lg:col-span-5">
-                        <div className="rounded-2xl border border-[#cde6d7] bg-white/90 p-6 shadow-md backdrop-blur-md dark:border-[#243f31] dark:bg-[#14251c]/90">
+                    <motion.div
+                        initial={{ opacity: 0, y: 24 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                        className="lg:col-span-5"
+                    >
+                        <div className="relative overflow-hidden rounded-2xl border border-[#cde6d7] bg-white/95 p-6 shadow-xl backdrop-blur-md dark:border-[#243f31] dark:bg-[#14251c]/95">
+                            <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-orange-400/15 blur-2xl" />
                             <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:text-left">
-                                <div className="h-36 w-36 shrink-0 overflow-hidden rounded-2xl border-2 border-orange-400 bg-gradient-to-br from-[#e3f3e8] to-[#c7e7d4] shadow-lg ring-4 ring-orange-400/20 dark:border-orange-500/70 dark:from-[#173224] dark:to-[#102419] sm:h-40 sm:w-40">
-                                    <img
-                                        src="/images/aparatur/muhammad-rabbani-assegaf.png"
-                                        alt={`Kepala Desa ${settings.head_name || 'Muhammad Rabbani Assegaf'}`}
-                                        className="h-full w-full object-cover object-top"
-                                    />
-                                </div>
+                                <motion.div
+                                    whileHover={{ scale: 1.05, rotate: 1 }}
+                                    transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                                    className="relative h-36 w-36 shrink-0 sm:h-40 sm:w-40"
+                                >
+                                    <div className="absolute -inset-1 animate-pulse rounded-2xl bg-gradient-to-tr from-orange-500/50 via-amber-300/40 to-emerald-500/50 blur-sm" />
+                                    <div className="relative h-full w-full overflow-hidden rounded-2xl border-2 border-orange-400 bg-gradient-to-br from-[#e3f3e8] to-[#c7e7d4] shadow-lg dark:border-orange-500/70 dark:from-[#173224] dark:to-[#102419]">
+                                        <img
+                                            src="/images/aparatur/muhammad-rabbani-assegaf.png"
+                                            alt={`Kepala Desa ${settings.head_name || 'Muhammad Rabbani Assegaf'}`}
+                                            className="h-full w-full object-cover object-top"
+                                        />
+                                    </div>
+                                </motion.div>
                                 <div className="min-w-0">
                                     <div className="inline-flex items-center rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-orange-700 dark:bg-orange-500/20 dark:text-orange-300">
                                         Identitas & Status Desa
@@ -244,7 +317,7 @@ export default function Home({ articles, officials, apbdes, products, galleries,
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </section>
 

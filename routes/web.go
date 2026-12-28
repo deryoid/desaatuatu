@@ -122,6 +122,10 @@ func Web(route *routing.Router, cfg *config.Config) {
 		r.Post("/bansos", admin.StoreBansos)
 		r.Patch("/bansos/{bansos}", admin.UpdateBansos)
 		r.Delete("/bansos/{bansos}", admin.DestroyBansos)
+
+		// Manajemen User Admin (khusus role admin)
+		r.Post("/users", admin.StoreUser)
+		r.Delete("/users/{user}", admin.DestroyUser)
 	})
 
 	route.Fallback(func(*web.Request) *web.Response {

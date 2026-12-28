@@ -23,17 +23,31 @@ func database(ctx context.Context) error {
 		return nil
 	}
 
-	hashed, err := hash.Make(ctx, "password")
+	hashedAdmin, err := hash.Make(ctx, "Dery1234")
 	if err != nil {
 		return err
 	}
 
 	admin := models.User{
-		Name:     "Admin Desa Atu-Atu",
-		Email:    "admin@desaatuatu.desa.id",
-		Password: hashed,
+		Name:     "admin",
+		Email:    "admin@desaatuatu.com",
+		Password: hashedAdmin,
 	}
 	if err := model.Create(ctx, &admin); err != nil {
+		return err
+	}
+
+	hashedDesa, err := hash.Make(ctx, "DesaAtuAtu")
+	if err != nil {
+		return err
+	}
+
+	adminDesa := models.User{
+		Name:     "admindesaatuatu",
+		Email:    "admindesaatuatu@desaatuatu.com",
+		Password: hashedDesa,
+	}
+	if err := model.Create(ctx, &adminDesa); err != nil {
 		return err
 	}
 

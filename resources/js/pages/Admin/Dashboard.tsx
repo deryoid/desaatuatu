@@ -30,6 +30,13 @@ interface SettingItem {
     label: string;
 }
 
+interface AdminUser {
+    id: number;
+    name: string;
+    email: string;
+    created_at: string;
+}
+
 interface Props {
     stats: {
         articles: number;
@@ -53,6 +60,8 @@ interface Props {
     projects: DevelopmentProject[];
     legalProducts: LegalProduct[];
     bansos: SocialAssistanceRecipient[];
+    users: AdminUser[];
+    currentUser: AdminUser | null;
 }
 
 export default function AdminDashboard({
@@ -73,12 +82,35 @@ export default function AdminDashboard({
     projects,
     legalProducts,
     bansos,
+    users,
+    currentUser,
 }: Props) {
     const [editingArticle, setEditingArticle] = useState<Article | null>(null);
     const [editingProduct, setEditingProduct] = useState<LapakProduct | null>(null);
     const [tab, setTab] = useState<
-        'layanan' | 'pengaduan' | 'artikel' | 'lapak' | 'konten' | 'pemerintahan' | 'transparansi' | 'pengaturan'
+        | 'layanan'
+        | 'pengaduan'
+        | 'artikel'
+        | 'lapak'
+        | 'konten'
+        | 'pemerintahan'
+        | 'transparansi'
+        | 'pengaturan'
+        | 'users'
     >('layanan');
+
+    const isSuperAdmin = currentUser?.name === 'admin';
+    const sidebarItems: [typeof tab, string][] = [
+        ['layanan', 'Layanan Surat'],
+        ['pengaduan', 'Ruang Lapor'],
+        ['artikel', 'Berita & Artikel'],
+        ['lapak', 'Lapak UMKM'],
+        ['konten', 'Halaman, Galeri & FAQ'],
+        ['pemerintahan', 'Aparatur & Statistik'],
+        ['transparansi', 'APBDes, Proyek & Bansos'],
+        ['pengaturan', 'Identitas Desa'],
+        ...(isSuperAdmin ? ([['users', 'Manajemen User']] as [typeof tab, string][]) : []),
+    ];
 
     const inputClass =
         'w-full rounded-xl border border-[#cbe3d4] bg-white px-3 py-2 text-sm text-[#13422e] focus:border-orange-500 focus:outline-none dark:border-[#284536] dark:bg-[#15281e] dark:text-[#ecf7f0]';
@@ -133,32 +165,27 @@ export default function AdminDashboard({
                     </div>
                 </div>
 
-                {/* Tabs */}
-                <div className="mt-8 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
-                    {[
-                        ['layanan', 'Layanan Surat'],
-                        ['pengaduan', 'Ruang Lapor'],
-                        ['artikel', 'Berita & Artikel'],
-                        ['lapak', 'Lapak UMKM'],
-                        ['konten', 'Halaman, Galeri & FAQ'],
-                        ['pemerintahan', 'Aparatur & Statistik'],
-                        ['transparansi', 'APBDes, Proyek & Bansos'],
-                        ['pengaturan', 'Identitas Desa'],
-                    ].map(([key, label]) => (
-                        <button
-                            key={key}
-                            type="button"
-                            onClick={() => setTab(key as typeof tab)}
-                            className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition ${
-                                tab === key
-                                    ? 'bg-[#1b5e42] text-white shadow-sm dark:bg-[#257452]'
-                                    : 'border border-[#d5ebde] bg-white text-[#23543e] hover:border-orange-300 dark:border-[#223a2e] dark:bg-[#12221a] dark:text-[#bdd9c9]'
-                            }`}
-                        >
-                            {label}
-                        </button>
-                    ))}
-                </div>
+                {/* Sidebar + Main Content */}
+                <div className="mt-8 grid gap-6 lg:grid-cols-12">
+                    <aside className="lg:col-span-3">
+                        <div className="sticky top-24 flex gap-2 overflow-x-auto rounded-2xl border border-[#d6ebde] bg-white p-3 shadow-sm dark:border-[#213a2d] dark:bg-[#112018] lg:flex-col lg:overflow-visible">
+                            {sidebarItems.map(([key, label]) => (
+                                <button
+                                    key={key}
+                                    type="button"
+                                    onClick={() => setTab(key)}
+                                    className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2.5 text-left text-xs font-bold transition ${
+                                        tab === key
+                                            ? 'bg-[#1b5e42] text-white shadow-sm dark:bg-[#257452]'
+                                            : 'text-[#23543e] hover:bg-[#f1f9f4] dark:text-[#bdd9c9] dark:hover:bg-[#172c21]'
+                                    }`}
+                                >
+                                    {label}
+                                </button>
+                            ))}
+                        </div>
+                    </aside>
+                    <div className="min-w-0 lg:col-span-9">
 
                 {tab === 'layanan' && (
                     <div className="mt-6 rounded-2xl border border-[#d6ebde] bg-white p-6 shadow-sm dark:border-[#213a2d] dark:bg-[#112018]">
@@ -599,6 +626,76 @@ export default function AdminDashboard({
                         </div>
                     </div>
                 )}
+                {tab === 'users' && isSuperAdmin && (
+                    <div className="space-y-6">
+                        <div className="rounded-2xl border border-[#d6ebde] bg-white p-6 shadow-sm dark:border-[#213a2d] dark:bg-[#112018]">
+                            <h2 className="text-lg font-bold text-[#13422e] dark:text-[#ecf7f0]">
+                                Tambah Akun Admin Baru
+                            </h2>
+                            <Form action="/admin/users" method="post" className="mt-4 grid gap-3 sm:grid-cols-3">
+                                <input type="text" name="name" placeholder="Username / Nama" required className={inputClass} />
+                                <input
+                                    type="email"
+                                    name="email"
+                                    placeholder="Email (cth: user@desaatuatu.com)"
+                                    required
+                                    className={inputClass}
+                                />
+                                <input type="password" name="password" placeholder="Password (min. 6 karakter)" required className={inputClass} />
+                                <div className="sm:col-span-3">
+                                    <button
+                                        type="submit"
+                                        className="rounded-xl bg-[#1b5e42] px-5 py-2 text-xs font-bold text-white hover:bg-[#144732] dark:bg-[#257452]"
+                                    >
+                                        Tambah Admin
+                                    </button>
+                                </div>
+                            </Form>
+                        </div>
+
+                        <div className="rounded-2xl border border-[#d6ebde] bg-white p-6 shadow-sm dark:border-[#213a2d] dark:bg-[#112018]">
+                            <h2 className="text-lg font-bold text-[#13422e] dark:text-[#ecf7f0]">
+                                Daftar Akun Admin ({users.length})
+                            </h2>
+                            <div className="mt-4 space-y-3">
+                                {users.map((u) => {
+                                    const isProtected = u.name === 'admin' || u.email === 'admin@desaatuatu.com';
+                                    return (
+                                        <div
+                                            key={u.id}
+                                            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e3f2e9] bg-[#f7fcf9] p-4 dark:border-[#1e3529] dark:bg-[#15281e]"
+                                        >
+                                            <div>
+                                                <div className="flex items-center gap-2">
+                                                    <span className="font-bold text-[#13422e] dark:text-[#ecf7f0]">
+                                                        {u.name}
+                                                    </span>
+                                                    {isProtected && (
+                                                        <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-[10px] font-bold text-orange-700 dark:bg-orange-500/20 dark:text-orange-300">
+                                                            Super Admin (Tidak dapat dihapus)
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <div className="text-xs text-[#547b67] dark:text-[#8eb19e]">{u.email}</div>
+                                            </div>
+                                            {!isProtected && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => router.delete(`/admin/users/${u.id}`)}
+                                                    className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:border-rose-800/50 dark:bg-rose-950/40 dark:text-rose-300"
+                                                >
+                                                    Hapus
+                                                </button>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                )}
+                    </div>
+                </div>
             </div>
         </VillageLayout>
     );

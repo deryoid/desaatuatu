@@ -1,4 +1,5 @@
 import { GraduationCap, UserRound } from 'lucide-react';
+import { motion } from 'motion/react';
 import type { VillageOfficial } from '../types/desa';
 
 interface Props {
@@ -15,7 +16,14 @@ export default function OfficialPhotoCard({ official }: Props) {
     const unitLabel = official.unit_type === 'bpd' ? 'BPD' : official.unit_type === 'kadus' ? 'Kepala Dusun' : 'Pemdes';
 
     return (
-        <div className="group relative overflow-hidden rounded-2xl border border-[#d6ebde] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-xl dark:border-[#21392d] dark:bg-[#112018] dark:hover:border-orange-500/60">
+        <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -6, scale: 1.02 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="group relative overflow-hidden rounded-2xl border border-[#d6ebde] bg-white shadow-sm transition-colors duration-300 hover:border-orange-300 hover:shadow-xl dark:border-[#21392d] dark:bg-[#112018] dark:hover:border-orange-500/60"
+        >
             <div className="relative aspect-[3/4] w-full overflow-hidden bg-gradient-to-br from-[#e3f3e8] via-[#d2ecdc] to-[#eaf7ef] dark:from-[#12261c] dark:via-[#193527] dark:to-[#0f1f17]">
                 {official.photo_url ? (
                     <img
@@ -59,6 +67,6 @@ export default function OfficialPhotoCard({ official }: Props) {
                     <p className="mt-1 text-xs font-semibold text-orange-300">{official.position}</p>
                 </div>
             </div>
-        </div>
+        </motion.div>
     );
 }

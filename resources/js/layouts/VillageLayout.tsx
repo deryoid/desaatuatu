@@ -1,4 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
 import {
     Bot,
     ChevronDown,
@@ -17,6 +20,8 @@ import {
 import { type ReactNode, useEffect, useState } from 'react';
 import InitialLoader from '../components/InitialLoader';
 import type { MenuItem, SharedProps } from '../types/desa';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface VillageLayoutProps {
     children: ReactNode;
@@ -40,6 +45,62 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
     const [openDropdown, setOpenDropdown] = useState<number | null>(null);
     const [mobileExpandedId, setMobileExpandedId] = useState<number | null>(null);
     const [isDark, setIsDark] = useState(false);
+
+    useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        const lenis = new Lenis({
+            duration: 1.15,
+            smoothWheel: true,
+        });
+
+        lenis.on('scroll', ScrollTrigger.update);
+
+        const tick = (time: number) => {
+            lenis.raf(time * 1000);
+        };
+        gsap.ticker.add(tick);
+        gsap.ticker.lagSmoothing(0);
+
+        const ctx = gsap.context(() => {
+            const headings = document.querySelectorAll('main h1, main h2');
+            headings.forEach((el) => {
+                if (el.getAttribute('data-gsap-words') === '1') return;
+                const text = el.textContent?.trim();
+                if (!text || el.children.length > 0) return;
+
+                el.setAttribute('data-gsap-words', '1');
+                const words = text.split(/\s+/);
+                el.innerHTML = words
+                    .map(
+                        (w) =>
+                            `<span class="inline-block overflow-hidden align-top"><span class="gsap-word inline-block">${w}&nbsp;</span></span>`,
+                    )
+                    .join('');
+
+                gsap.from(el.querySelectorAll('.gsap-word'), {
+                    yPercent: 110,
+                    opacity: 0,
+                    duration: 0.65,
+                    stagger: 0.05,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 88%',
+                        once: true,
+                    },
+                });
+            });
+        });
+
+        return () => {
+            ctx.revert();
+            gsap.ticker.remove(tick);
+            lenis.destroy();
+        };
+    }, []);
 
     useEffect(() => {
         setIsDark(document.documentElement.classList.contains('dark'));
@@ -180,17 +241,16 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
                 </div>
             </div>
 
-            {/* Sticky Main Navbar */}
-            <header className="sticky top-0 z-40 border-b border-[#d8ece0] bg-white/95 backdrop-blur-md dark:border-[#1e3428] dark:bg-[#101e17]/95">
-                <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+            {/* Floating Sticky Main Navbar */}
+            <div className="sticky top-3 z-40 mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
+                <header className="rounded-2xl border border-[#d8ece0]/90 bg-white/90 shadow-lg shadow-[#13422e]/5 backdrop-blur-xl transition-all dark:border-[#1e3428]/90 dark:bg-[#101e17]/90">
+                    <div className="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
                     <Link href="/" className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-[#cce4d6] dark:bg-[#162a20] dark:ring-[#274636]">
-                            <img
-                                src="/images/logo-desa-atuatu.png"
-                                alt={`Logo ${villageName}`}
-                                className="h-full w-full object-contain"
-                            />
-                        </div>
+                        <img
+                            src="/images/logo-desa-atuatu.png"
+                            alt={`Logo ${villageName}`}
+                            className="h-11 w-11 shrink-0 object-contain drop-shadow-sm"
+                        />
                         <div className="min-w-0">
                             <div className="truncate text-base font-extrabold tracking-tight text-[#144530] dark:text-[#ecf7f0]">
                                 {villageName}
@@ -332,6 +392,7 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
                     </div>
                 )}
             </header>
+            </div>
 
             {toast && (
                 <div className="mx-auto mt-4 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -348,13 +409,11 @@ export default function VillageLayout({ children }: VillageLayoutProps) {
                 <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">
                     <div className="md:col-span-2">
                         <div className="flex items-center gap-3">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm ring-1 ring-[#cce4d6] dark:bg-[#162a20] dark:ring-[#274636]">
-                                <img
-                                    src="/images/logo-desa-atuatu.png"
-                                    alt={`Logo ${villageName}`}
-                                    className="h-full w-full object-contain"
-                                />
-                            </div>
+                            <img
+                                src="/images/logo-desa-atuatu.png"
+                                alt={`Logo ${villageName}`}
+                                className="h-12 w-12 shrink-0 object-contain drop-shadow-sm"
+                            />
                             <div>
                                 <div className="text-lg font-bold text-[#14422e] dark:text-[#ecf7f0]">
                                     Pemerintah {villageName}

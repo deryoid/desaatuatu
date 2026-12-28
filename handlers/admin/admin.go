@@ -108,6 +108,8 @@ func Dashboard(r *web.Request) *web.Response {
 	projects, _ := model.Query[models.DevelopmentProject]().OrderByDesc("id").Limit(20).Get(r)
 	legalProducts, _ := model.Query[models.LegalProduct]().OrderByDesc("id").Limit(20).Get(r)
 	bansos, _ := model.Query[models.SocialAssistanceRecipient]().OrderByDesc("id").Limit(20).Get(r)
+	users, _ := model.Query[models.User]().OrderBy("id").Get(r)
+	currentUser := models.CurrentUser(r)
 
 	return inertia.Render("Admin/Dashboard", inertia.Props{
 		"stats": map[string]int{
@@ -128,6 +130,8 @@ func Dashboard(r *web.Request) *web.Response {
 		"populationStats": populationStats,
 		"healthStats":     healthStats,
 		"apbdesYears":     apbdesYears,
+		"users":           users,
+		"currentUser":     currentUser,
 		"apbdesItems":     apbdesItems,
 		"projects":        projects,
 		"legalProducts":   legalProducts,

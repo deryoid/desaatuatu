@@ -42,13 +42,11 @@ export default function InitialLoader() {
         >
             <div className="relative flex items-center justify-center">
                 <div className="absolute h-28 w-28 animate-ping rounded-full bg-orange-500/20" />
-                <div className="relative flex h-24 w-24 items-center justify-center rounded-2xl bg-white/95 p-2 shadow-xl ring-2 ring-orange-400/80 dark:bg-[#13261c] dark:ring-orange-400/60">
-                    <img
-                        src="/images/logo-desa-atuatu.png"
-                        alt="Logo Desa Atu-Atu"
-                        className="h-full w-full object-contain"
-                    />
-                </div>
+                <img
+                    src="/images/logo-desa-atuatu.png"
+                    alt="Logo Desa Atu-Atu"
+                    className="relative h-24 w-24 object-contain drop-shadow-xl"
+                />
             </div>
 
             <div className="mt-6 text-center">
